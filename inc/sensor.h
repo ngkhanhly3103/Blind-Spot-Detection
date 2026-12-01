@@ -1,17 +1,23 @@
-
-#ifndef SENSOR_H
-#define SENSOR_H
-
+#pragma once
 #include <stdint.h>
 
-#define US_ERROR        (-1)
-#define US_NO_OBSTACLE  (-2)
+// Cảm biến siêu âm HC-SR04 trên PORTC
+class Hcsr04 {
+public:
+    enum : int16_t { kError = -1, kNoObstacle = -2 };
 
-void HCSR04Init(void);
-void HCSR04Trigger(void);
-void HCSR04Trigger2(void);
+    Hcsr04(uint8_t trigBit, uint8_t echoBit)
+        : _trig(trigBit), _echo(echoBit) {}
 
-int16_t GetPulseWidth(void);
-int16_t GetPulseWidth2(void);
+    void begin();
 
-#endif
+    // Độ rộng xung echo tính bằng µs, hoặc kError / kNoObstacle
+    int16_t measureUs();
+
+    // Khoảng cách tính bằng cm, hoặc kError / kNoObstacle
+    int16_t measureCm();
+
+private:
+    uint8_t _trig;
+    uint8_t _echo;
+};

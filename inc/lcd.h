@@ -1,11 +1,16 @@
+#pragma once
+#include <stdint.h>
 
-#ifndef LCD_H
-#define LCD_H
+// LCD 16x2 chế độ 4-bit: D4..D7 -> PD4..PD7, RS -> PD0, EN -> PD1
+class Lcd {
+public:
+    void init();
+    void command(uint8_t cmd);
+    void clear();
+    void print(const char *str);
+    void setCursor(uint8_t col, uint8_t row);   // col, row bắt đầu từ 1
 
-void lcd_init(void);
-void lcd_command(unsigned char cmnd);
-void lcd_clear(void);
-void lcd_print(const char *str);
-void lcd_setCursor(unsigned char x, unsigned char y);
-
-#endif
+private:
+    void sendNibble(uint8_t nibble, bool isData);
+    void sendByte(uint8_t value, bool isData);
+};
