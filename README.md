@@ -8,23 +8,23 @@ An AVR-based blind-spot detection system using two ultrasonic sensors to detect 
 
 The circuit schematic illustrates the connections between the microcontroller, ultrasonic sensors, LCD display, and LED indicators.
 
-\<p align="center">   \<img src="images/schematic.png" width="750"> \</p>
+<p align="center">   \<img src="images/schematic.png" width="750"> \</p>
 
 ### 1.2. PCB Layout
 
 The PCB layout shows the component placement and routing design of the system.
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="images/layout.png" width="750">
-\</p>
+</p>
 
 ### 1.3. Hardware Implementation
 
 The assembled hardware prototype of the blind-spot detection system.
 
-\<p align="center">
+<p align="center">
 &#x20; \<img src="images/breadboard.png" width="600">
-\</p>
+</p>
 
 ## 2. Hardware Components
 
