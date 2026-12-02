@@ -43,9 +43,8 @@ int16_t Hcsr04::measureUs()
 
     uint16_t ticks = TCNT1;
     TCCR1B = 0;
-    return static_cast<int16_t>(ticks >> 1);
+    return static_cast<int16_t>(ticks / (F_CPU / 8000000UL));   // 1 tick = 8/F_CPU s -> µs
 }
-
 int16_t Hcsr04::measureCm()
 {
     int16_t us = measureUs();

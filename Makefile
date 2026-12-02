@@ -1,6 +1,6 @@
 
 # ---- Configuration ----
-MCU        = atmega328p
+MCU        = atmega8
 F_CPU      = 16000000UL
 TARGET     = main
 
